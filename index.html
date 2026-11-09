@@ -71,13 +71,11 @@ h1{margin:0 0 1rem;font:700 clamp(2.25rem,8vw,3.5rem)/1.1 var(--mono);letter-spa
 .grid tr.cur td.m{color:var(--fg)}
 .grid tr.cur td.m span{visibility:visible}
 .feat td:nth-child(2){white-space:pre;font-weight:700;padding-right:1.5rem}
-@media (max-width:40rem){.pane{padding:1.75rem 1rem 1rem}.status{margin:1rem -1rem -1rem}.feat tr{display:grid;grid-template-columns:1ch minmax(0,1fr)}.feat td:nth-child(3){grid-column:2}.feat thead{display:none}}
 .mock td{padding-top:0;padding-bottom:0}
 .status{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1rem;background:var(--bar);margin:1rem -1.75rem -1.25rem;white-space:pre}
 .status .mode{background:var(--g);color:var(--on);font-weight:700;padding:0 .6rem;margin-right:.6rem}
 .status>span:last-child{padding:0 .6rem}
 .mock{min-width:20rem}
-@media (max-width:40rem){.status{margin:1rem -1rem -1rem}}
 @media (prefers-reduced-motion:no-preference){
   .mock tr.r1 td:not(.m){animation:a1 .5s steps(1,end)}
   .mock tr.r1 td.c{animation-name:a1c}
@@ -112,6 +110,8 @@ summary::-webkit-details-marker{display:none}
 summary::before{content:"▸ ";color:var(--gt)}
 details[open] summary::before{content:"▾ "}
 .fp{color:var(--gt);word-spacing:.15em;overflow-wrap:anywhere;margin:.2rem 0 0 2ch}
+section,figure{scroll-margin-top:3.5rem}
+p code{white-space:nowrap}
 .quiet{border-style:dashed}
 .quiet>h2{color:var(--muted)}
 /* footer status bar */
@@ -122,6 +122,38 @@ footer .mode{background:var(--g);color:var(--on);font-weight:700;padding:0 .6rem
 footer a{display:block;padding:0 .6rem;color:var(--fg);text-decoration:none;white-space:pre}
 footer a:hover{background:var(--hdr);color:var(--fg);text-decoration:underline}
 footer .lic{color:var(--muted)}
+/* phones: one-line tab bar, tighter panes, every command at full width */
+@media (max-width:40rem){
+  .term{padding:0 1rem}
+  .tabs .term{padding:0;flex-wrap:nowrap}
+  .tabs ul{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .tabs ul::-webkit-scrollbar{display:none}
+  .tabs a{padding:.5rem}
+  .tabs .ext{display:none}
+  .hero{padding-top:2.25rem}
+  .meta{margin-bottom:1.5rem}
+  .pane{margin:2.5rem 0;padding:1.5rem .75rem .75rem}
+  .status{margin:1rem -.75rem -.75rem}
+  .mock{min-width:0}
+  .mock th:nth-child(5),.mock td:nth-child(5){display:none}
+  .grid td,.grid th{padding-left:.45rem;padding-right:.45rem}
+  .grid th>span{gap:.4rem}
+  .feat thead,.feat td.m{display:none}
+  .feat tr{display:block}
+  .feat td{display:block;padding:.15rem .6rem}
+  .feat td:nth-child(2){padding-top:.6rem}
+  .feat td:nth-child(3){padding-bottom:.6rem}
+  h3{margin-top:1.5rem}
+  .code pre{padding:.6rem .75rem;font-size:13px}
+  .code.has-btn{grid-template-columns:minmax(0,1fr)}
+  .code button{justify-self:end;padding:.3rem .8rem}
+  details{margin:.5rem 0 1rem}
+  summary{padding:.3rem 0}
+  footer .term{padding:.4rem .5rem .6rem}
+  footer .mode{display:none}
+  footer a{padding:.45rem .5rem}
+  footer .lic{padding:.45rem .5rem 0}
+}
 </style>
 </head>
 <body>
@@ -195,9 +227,9 @@ footer .lic{color:var(--muted)}
     <div class="code"><pre><code>yay -S rowq</code></pre></div>
 
     <h3>apt <small>Debian 12+, Ubuntu 22.04+, amd64/arm64</small></h3>
-    <div class="code nop"><pre><code>curl -fsSL https://rowq.dev/apt/rowq.gpg \
+    <div class="code nop"><pre><code>curl -fsSL https://apt.rowq.dev/rowq.gpg \
   | sudo tee /usr/share/keyrings/rowq.gpg &gt; /dev/null
-echo "deb [signed-by=/usr/share/keyrings/rowq.gpg] https://rowq.dev/apt stable main" \
+echo "deb [signed-by=/usr/share/keyrings/rowq.gpg] https://apt.rowq.dev stable main" \
   | sudo tee /etc/apt/sources.list.d/rowq.list
 sudo apt update &amp;&amp; sudo apt install rowq</code></pre></div>
     <details>
